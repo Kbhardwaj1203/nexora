@@ -1,0 +1,229 @@
+.services {
+  position: relative;
+  overflow: hidden;
+}
+
+.services__glow {
+  width: 600px;
+  height: 600px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.services__card {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.services__card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--card-accent, var(--accent-cyan));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.services__card:hover::before {
+  opacity: 1;
+}
+
+.services__icon {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--card-accent, #00d4ff) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--card-accent, #00d4ff) 30%, transparent);
+  color: var(--card-accent, var(--accent-cyan));
+  box-shadow: 0 0 32px color-mix(in srgb, var(--card-accent, #00d4ff) 25%, transparent);
+}
+
+.services__icon svg {
+  width: 30px;
+  height: 30px;
+}
+
+.services__title {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.services__desc {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  flex: 1;
+}
+
+.services__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--card-accent, var(--accent-cyan));
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-top: auto;
+}
+
+.services__highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.services__highlights li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.services__highlight-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--card-accent, var(--accent-cyan));
+  opacity: 0.85;
+}
+
+.services__highlight-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.service-detail {
+  padding: 40px 0;
+}
+
+.service-detail__inner {
+  padding: 48px;
+}
+
+.service-detail__header {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  margin-bottom: 36px;
+}
+
+.service-detail__icon {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--card-accent, var(--accent-cyan));
+  box-shadow: 0 0 30px color-mix(in srgb, var(--card-accent, #00d4ff) 25%, transparent);
+}
+
+.service-detail__icon svg {
+  width: 30px;
+  height: 30px;
+}
+
+.service-detail__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.service-detail__focus {
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+.service-detail__list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px 24px;
+  margin-bottom: 36px;
+}
+
+.service-detail__list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.service-detail__item-icon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--card-accent, #00d4ff) 10%, transparent);
+  color: var(--card-accent, var(--accent-cyan));
+}
+
+.service-detail__item-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.service-detail__cta {
+  display: inline-flex;
+}
+
+@media (max-width: 968px) {
+  .services__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .service-detail__list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .services__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-detail__inner {
+    padding: 28px;
+  }
+
+  .service-detail__header {
+    flex-direction: column;
+  }
+
+  .service-detail__list {
+    grid-template-columns: 1fr;
+  }
+}
